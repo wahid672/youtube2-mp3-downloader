@@ -90,5 +90,13 @@ if download_button:
             st.audio(str(result["file_path"]))
 
         except Exception as e:
+        error_text = str(e)
+    
+        if "Video unavailable" in error_text:
+            st.error("Video tidak tersedia atau tidak bisa diakses dari server Streamlit Cloud.")
+            st.info("Coba video lain yang public, tidak private, tidak age-restricted, dan tidak region-restricted.")
+        elif "ffmpeg" in error_text.lower():
+            st.error("FFmpeg belum terinstall atau belum terbaca.")
+            st.info("Pastikan file packages.txt berisi: ffmpeg")
+        else:
             st.error(f"Gagal memproses: {e}")
-            st.info("Pastikan URL valid dan FFmpeg sudah terinstall di server/komputer.")
